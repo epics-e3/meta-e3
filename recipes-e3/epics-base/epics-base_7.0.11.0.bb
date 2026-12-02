@@ -8,7 +8,6 @@ DEPENDS += "epics-base-native patchelf-native"
 
 SRC_URI = "git://github.com/epics-base/epics-base.git;branch=7.0;protocol=https;\
            file://RULES_BUILD_remove_mkdir.patch \
-           file://test_dbtemplate_fix_relative_path_tests.patch \
            file://increase_default_errlog_size.patch \
            file://configure.sh \
            file://epics.sh"
