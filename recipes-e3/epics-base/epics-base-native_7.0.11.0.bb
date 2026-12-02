@@ -6,7 +6,6 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=2eeea17a15fc6ba8501fdcec09b854dc"
 
 SRC_URI = "git://github.com/epics-base/epics-base.git;branch=7.0;protocol=https;\
            file://RULES_BUILD_remove_mkdir.patch \
-           file://increase_default_errlog_size.patch \
            file://native-configure.sh"
 
 # R7.0.11
