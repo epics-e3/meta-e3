@@ -7,7 +7,6 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=2eeea17a15fc6ba8501fdcec09b854dc"
 DEPENDS += "epics-base-native patchelf-native"
 
 SRC_URI = "git://github.com/epics-base/epics-base.git;branch=7.0;protocol=https;\
-           file://RULES_MODULES_echo_quotes.patch \
            file://RULES_BUILD_remove_mkdir.patch \
            file://initialise_pthreadInfo_attr.patch \
            file://test_dbtemplate_fix_relative_path_tests.patch \
