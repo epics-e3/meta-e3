@@ -4,6 +4,7 @@ inherit perlnative
 export PERL5LIB = "${STAGING_LIBDIR_NATIVE}/perl"
 
 DEPENDS += "epics-base-native epics-base patchelf-native"
+RDEPENDS:${PN} += "epics-base"
 
 # HOST and TARGET architecture names are different for EPICS so this
 # translate and create appropriate variables.
