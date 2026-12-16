@@ -1,0 +1,7 @@
+# total count must correspond to NUM_STATUS_PV_SETS in save_restore.c
+# (and start from 0)
+file "save_restorePassX.template" {
+    pattern { PASS }
+            { 0    }
+            { 1    }
+}

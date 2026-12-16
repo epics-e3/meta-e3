@@ -1,0 +1,18 @@
+Reduce the number of save-set status PV sets from 8 to 2, as E3 only
+provides status records for two save-sets.
+
+Upstream-Status: Inappropriate [ESS specific]
+
+diff --git asApp/src/save_restore.c asApp/src/save_restore.c
+index 1e0141c..71fb242 100644
+--- asApp/src/save_restore.c
++++ asApp/src/save_restore.c
+@@ -286,7 +286,7 @@ epicsExportAddress(int, save_restoreDebug);
+ 
+ STATIC struct chlist *lptr = NULL; /* save-set listhead */
+ STATIC int listLock = 0;           /* replaces long-term holding of sr_mutex */
+-#define NUM_STATUS_PV_SETS 8
++#define NUM_STATUS_PV_SETS 2
+ STATIC int statusPvsInUse[NUM_STATUS_PV_SETS] = {0};
+ STATIC epicsMutexId sr_mutex = NULL; /* mut(ual) ex(clusion) for list of save sets */
+ int mustSetPermissions = 0;          /* use fchmod() only if save_restoreSet_FilePermissions is used */
