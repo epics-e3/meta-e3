@@ -48,9 +48,14 @@ do_install() {
         LIBVERSION=${PV} \
         install
 
-    # driver.makefile installs to ${INSTALL_PREFIX}/lib and /include. Move
+    # driver.makefile installs to ${INSTALL_PREFIX}/bin, /lib and /include. Move
     # them to the standard directories (usrmerge QA; /lib is also not on the
     # library search path of 64-bit machines).
+    if [ -d ${D}/bin ]; then
+        install -d ${D}${bindir}
+        mv ${D}/bin/* ${D}${bindir}/
+        rmdir ${D}/bin
+    fi
     if [ -d ${D}/lib ]; then
         install -d ${D}${libdir}
         mv ${D}/lib/* ${D}${libdir}/
