@@ -40,7 +40,12 @@ do_compile() {
 }
 
 do_install() {
+    # The install target can still build objects that were not built by
+    # do_compile (e.g. BINS, which driver.makefile only pulls in as install
+    # prerequisites), so pass DEBUG_PREFIX_MAP here as well. Otherwise those
+    # objects carry TMPDIR paths in their debug info (buildpaths QA).
     make SYSROOT=${STAGING_DIR_HOST} \
+        DEBUG_PREFIX_MAP="${DEBUG_PREFIX_MAP}" \
         BUILD_ARCHS=${EPICS_TARGET_ARCH} \
         E3_REQUIRE_TOOLS="${E3_REQUIRE_TOOLS}" \
         INSTALL_PREFIX="${D}" \
