@@ -40,7 +40,12 @@ do_compile() {
 }
 
 do_install() {
+    # The install target can still build objects that were not built by
+    # do_compile (e.g. BINS, which driver.makefile only pulls in as install
+    # prerequisites), so pass DEBUG_PREFIX_MAP here as well. Otherwise those
+    # objects carry TMPDIR paths in their debug info (buildpaths QA).
     make SYSROOT=${STAGING_DIR_HOST} \
+        DEBUG_PREFIX_MAP="${DEBUG_PREFIX_MAP}" \
         BUILD_ARCHS=${EPICS_TARGET_ARCH} \
         E3_REQUIRE_TOOLS="${E3_REQUIRE_TOOLS}" \
         INSTALL_PREFIX="${D}" \
@@ -48,9 +53,14 @@ do_install() {
         LIBVERSION=${PV} \
         install
 
-    # driver.makefile installs to ${INSTALL_PREFIX}/lib and /include. Move
+    # driver.makefile installs to ${INSTALL_PREFIX}/bin, /lib and /include. Move
     # them to the standard directories (usrmerge QA; /lib is also not on the
     # library search path of 64-bit machines).
+    if [ -d ${D}/bin ]; then
+        install -d ${D}${bindir}
+        mv ${D}/bin/* ${D}${bindir}/
+        rmdir ${D}/bin
+    fi
     if [ -d ${D}/lib ]; then
         install -d ${D}${libdir}
         mv ${D}/lib/* ${D}${libdir}/

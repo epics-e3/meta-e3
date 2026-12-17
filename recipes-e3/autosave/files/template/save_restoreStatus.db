@@ -1,0 +1,95 @@
+record(bo, "$(P)#$(PRE)Heartbeat") {
+    field(DTYP, "Soft Channel")
+    field(ZNAM, "0")
+    field(ONAM, "1")
+    field(FLNK, "$(P)#$(PRE)Trigger")
+}
+
+record(bo, "$(P)#$(PRE)Trigger") {
+    field(DTYP, "Soft Channel")
+    field(DOL,  "1")
+    field(UDF,  "0")
+    field(ZNAM, "0")
+    field(ONAM, "1")
+    field(OUT,  "$(P)$(PRE)IsAlive.VAL PP")
+}
+
+record(bo, "$(P)$(PRE)IsAlive") {
+    field(DESC, "Autosave loop is running")
+    field(DTYP, "Soft Channel")
+    field(ZNAM, "Not running")
+    field(ONAM, "Running")
+    field(HIGH, "$(DEAD_SECONDS=300)")
+}
+
+record(mbbo, "$(P)$(PRE)RebootStatus") {
+    field(DESC, "Status of reboot restore operation")
+    field(DTYP, "Soft Channel")
+    field(NOBT, "3")
+    field(ONVL, "1")
+    field(TWVL, "2")
+    field(THVL, "3")
+    field(FRVL, "4")
+    field(ZRST, "No Status")
+    field(ONST, "Failure")
+    field(TWST, "Warning")
+    field(THST, "Seq Fail")
+    field(FRST, "Ok")
+    field(ONSV, "MAJOR")
+    field(TWSV, "MINOR")
+    field(THSV, "MAJOR")
+}
+
+record(stringout, "$(P)$(PRE)RebootStatus-Msg") {
+    field(DESC, "Reboot restore status message")
+    field(DTYP, "Soft Channel")
+    field(VAL,  "Status unknown")
+}
+
+record(stringout, "$(P)$(PRE)RebootTime") {
+    field(DESC, "Reboot restore timestamp")
+    field(DTYP, "Soft Channel")
+    field(VAL,  "Not yet saved")
+}
+
+record(mbbo, "$(P)$(PRE)WorstStatus") {
+    field(DESC, "Cumulative autosave status")
+    field(DTYP, "Soft Channel")
+    field(NOBT, "3")
+    field(ONVL, "1")
+    field(TWVL, "2")
+    field(THVL, "3")
+    field(FRVL, "4")
+    field(ZRST, "No Status")
+    field(ONST, "Failure")
+    field(TWST, "Warning")
+    field(THST, "Seq Fail")
+    field(FRST, "Ok")
+    field(ONSV, "MAJOR")
+    field(TWSV, "MINOR")
+    field(THSV, "MAJOR")
+}
+
+record(stringout, "$(P)$(PRE)WorstStatus-Msg") {
+    field(DESC, "Cumulative autosave status message")
+    field(DTYP, "Soft Channel")
+    field(VAL,  "Status unknown")
+}
+
+record(stringout, "$(P)$(PRE)LastOperation") {
+    field(DESC, "Most recent autosave operation")
+    field(DTYP, "Soft Channel")
+    field(VAL,  "Status unknown")
+}
+
+record(bo, "$(P)$(PRE)Disable") {
+    field(DESC, "Autosave disable/enable")
+    field(DTYP, "Soft Channel")
+    field(ZNAM, "Enabled")
+    field(ONAM, "Disabled")
+}
+
+record(longout, "$(P)$(PRE)DisableMaxSeconds") {
+    field(DESC, "Length of time to disable autosave")
+    field(DTYP, "Soft Channel")
+}

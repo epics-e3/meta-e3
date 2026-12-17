@@ -1,0 +1,465 @@
+From 67fae9826d0e2b01e30284ea2a987e6df952fa80 Mon Sep 17 00:00:00 2001
+From: Grzegorz Kowalski <grzegorz.kowalski@ess.eu>
+Date: Thu, 20 Nov 2025 15:29:10 +0100
+Subject: [PATCH] E3-2181: Deprecate configMenu
+
+Upstream-Status: Inappropriate [ESS specific]
+---
+ asApp/Db/configMenu.db | 74 ++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 74 insertions(+)
+
+diff --git a/asApp/Db/configMenu.db b/asApp/Db/configMenu.db
+index d54ed1a..330238c 100644
+--- a/asApp/Db/configMenu.db
++++ b/asApp/Db/configMenu.db
+@@ -1,7 +1,9 @@
+ record(stringout, "$(P)$(CONFIG)Menu:currName") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ 	field(VAL, "defaultConfig")
+ }
+ record(stringout, "$(P)$(CONFIG)Menu:currDesc") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ 	field(VAL, "")
+ }
+ 
+@@ -9,49 +11,59 @@ record(stringout, "$(P)$(CONFIG)Menu:currDesc") {
+ # for .cfg files for this value of $(CONFIG), and populate the menu with
+ # those names, cause this record to execute at init time.
+ record(stringout, "$(P)$(CONFIG)Menu:menuName") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ 	field(PINI, "YES")
+ 	field(VAL, "$(CONFIG)")
+ 	field(OUT, "$(P)$(CONFIG)MenuList:do.A")
+ 	field(FLNK, "$(P)$(CONFIG)Menu:findFiles")
+ }
+ record(bo, "$(P)$(CONFIG)Menu:findFiles") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ 	field(DOL, "1")
+ 	field(OUT, "$(P)$(CONFIG)MenuList:do.C PP")
+ }
+ 
+ record(longout, "$(P)$(CONFIG)Menu:isSaveOp") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ }
+ 
+ record(bo, "$(P)$(CONFIG)Menu:set_busy") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ 	field(SDIS, "$(P)$(CONFIG)Menu:set_busy")
+ 	field(DISV, "0")
+ 	field(OUT, "$(P)$(CONFIG)Menu:busy PP")
+ }
+ record(bo, "$(P)$(CONFIG)Menu:clear_busy") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ 	field(SDIS, "$(P)$(CONFIG)Menu:clear_busy")
+ 	field(DISV, "1")
+ 	field(OUT, "$(P)$(CONFIG)Menu:busy CA")
+ }
+ record(busy, "$(P)$(CONFIG)Menu:busy") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ 	field(ONAM, "Loading")
+ }
+ 
+ record(longout, "$(P)$(CONFIG)Menu:Page") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ 	field(FLNK, "$(P)$(CONFIG)MenuList:do.PROC")
+ }
+ # Note: the number of menu entries per page must agree with NUM_ITEMS
+ # in configMenuSub.c
+ record(calcout, "$(P)$(CONFIG)Menu:PageUp") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ 	field(INPA, "$(P)$(CONFIG)Menu:Page")
+ 	field(CALC, "max(0,a+1)")
+ 	field(OUT, "$(P)$(CONFIG)Menu:Page PP")
+ }
+ record(calcout, "$(P)$(CONFIG)Menu:PageDn") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ 	field(INPA, "$(P)$(CONFIG)Menu:Page")
+ 	field(CALC, "max(0,a-1)")
+ 	field(OUT, "$(P)$(CONFIG)Menu:Page PP")
+ }
+ record(aSub,"$(P)$(CONFIG)MenuList:do") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ 	field(INAM, "configMenuList_init")
+ 	field(SNAM, "configMenuList_do")
+ 	field(EFLG, "ALWAYS")
+@@ -102,9 +114,11 @@ record(aSub,"$(P)$(CONFIG)MenuList:do") {
+ }
+ 
+ record(stringout, "$(P)$(CONFIG)Menu:reqFile") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ 	field(VAL, "$(CONFIG)Menu.req")
+ }
+ record(aSub,"$(P)$(CONFIG)Menu:do") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ 	field(INAM, "configMenu_init")
+ 	field(SNAM, "configMenu_do")
+ 	field(EFLG, "ALWAYS")
+@@ -127,16 +141,19 @@ record(aSub,"$(P)$(CONFIG)Menu:do") {
+ 	field(OUTC, "$(P)$(CONFIG)Menu:status PP")
+ }
+ record(bo, "$(P)$(CONFIG)Menu:status") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ 	field(ZNAM, "Success")
+ 	field(ONAM, "Failure")
+ }
+ 
+ record(bo, "$(P)$(CONFIG)Menu:enableSave") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ 	field(ZNAM, "No")
+ 	field(ONAM, "Yes")
+ 	field(DOL, "$(ENABLE_SAVE=1)")
+ }
+ record(calcout, "$(P)$(CONFIG)Menu:disable") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ 	field(INPA, "$(P)$(CONFIG)Menu:busy CP")
+ 	field(INPB, "$(P)$(CONFIG)Menu:enableSave CP")
+ 	field(CALC, "B==0 || A==1")
+@@ -145,10 +162,13 @@ record(calcout, "$(P)$(CONFIG)Menu:disable") {
+ #################################
+ 
+ record(stringout, "$(P)$(CONFIG)Menu:name1") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ }
+ record(stringout, "$(P)$(CONFIG)Menu:desc1") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ }
+ record(sseq, "$(P)$(CONFIG)Menu:loadConfig1") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ 	field(SDIS, "$(P)$(CONFIG)Menu:busy")
+ 	field(DISV, "1")
+ 	field(STR1, "working...")
+@@ -162,6 +182,7 @@ record(sseq, "$(P)$(CONFIG)Menu:loadConfig1") {
+ 	field(LNK5, "$(P)$(CONFIG)Menu:cpDesc1.PROC PP")
+ }
+ record(stringout, "$(P)$(CONFIG)Menu:cpDesc1") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ 	field(SDIS, "$(P)$(CONFIG)Menu:status")
+ 	field(DISV, "1")
+ 	field(OMSL, "closed_loop")
+@@ -169,6 +190,7 @@ record(stringout, "$(P)$(CONFIG)Menu:cpDesc1") {
+ 	field(OUT, "$(P)$(CONFIG)Menu:desc1 PP")
+ }
+ record(sseq, "$(P)$(CONFIG)Menu:saveConfig1") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ 	field(SDIS, "$(P)$(CONFIG)Menu:disable PP")
+ 	field(DISV, "1")
+ 	field(DOL1, "$(P)$(CONFIG)Menu:name1")
+@@ -182,10 +204,13 @@ record(sseq, "$(P)$(CONFIG)Menu:saveConfig1") {
+ }
+ 
+ record(stringout, "$(P)$(CONFIG)Menu:name2") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ }
+ record(stringout, "$(P)$(CONFIG)Menu:desc2") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ }
+ record(sseq, "$(P)$(CONFIG)Menu:loadConfig2") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ 	field(SDIS, "$(P)$(CONFIG)Menu:busy")
+ 	field(DISV, "1")
+ 	field(STR1, "working...")
+@@ -199,6 +224,7 @@ record(sseq, "$(P)$(CONFIG)Menu:loadConfig2") {
+ 	field(LNK5, "$(P)$(CONFIG)Menu:cpDesc2.PROC PP")
+ }
+ record(stringout, "$(P)$(CONFIG)Menu:cpDesc2") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ 	field(SDIS, "$(P)$(CONFIG)Menu:status")
+ 	field(DISV, "1")
+ 	field(OMSL, "closed_loop")
+@@ -206,6 +232,7 @@ record(stringout, "$(P)$(CONFIG)Menu:cpDesc2") {
+ 	field(OUT, "$(P)$(CONFIG)Menu:desc2 PP")
+ }
+ record(sseq, "$(P)$(CONFIG)Menu:saveConfig2") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ 	field(SDIS, "$(P)$(CONFIG)Menu:disable PP")
+ 	field(DISV, "1")
+ 	field(DOL1, "$(P)$(CONFIG)Menu:name2")
+@@ -219,10 +246,13 @@ record(sseq, "$(P)$(CONFIG)Menu:saveConfig2") {
+ }
+ 
+ record(stringout, "$(P)$(CONFIG)Menu:name3") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ }
+ record(stringout, "$(P)$(CONFIG)Menu:desc3") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ }
+ record(sseq, "$(P)$(CONFIG)Menu:loadConfig3") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ 	field(SDIS, "$(P)$(CONFIG)Menu:busy")
+ 	field(DISV, "1")
+ 	field(STR1, "working...")
+@@ -236,6 +266,7 @@ record(sseq, "$(P)$(CONFIG)Menu:loadConfig3") {
+ 	field(LNK5, "$(P)$(CONFIG)Menu:cpDesc3.PROC PP")
+ }
+ record(stringout, "$(P)$(CONFIG)Menu:cpDesc3") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ 	field(SDIS, "$(P)$(CONFIG)Menu:status")
+ 	field(DISV, "1")
+ 	field(OMSL, "closed_loop")
+@@ -243,6 +274,7 @@ record(stringout, "$(P)$(CONFIG)Menu:cpDesc3") {
+ 	field(OUT, "$(P)$(CONFIG)Menu:desc3 PP")
+ }
+ record(sseq, "$(P)$(CONFIG)Menu:saveConfig3") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ 	field(SDIS, "$(P)$(CONFIG)Menu:disable PP")
+ 	field(DISV, "1")
+ 	field(DOL1, "$(P)$(CONFIG)Menu:name3")
+@@ -256,10 +288,13 @@ record(sseq, "$(P)$(CONFIG)Menu:saveConfig3") {
+ }
+ 
+ record(stringout, "$(P)$(CONFIG)Menu:name4") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ }
+ record(stringout, "$(P)$(CONFIG)Menu:desc4") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ }
+ record(sseq, "$(P)$(CONFIG)Menu:loadConfig4") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ 	field(SDIS, "$(P)$(CONFIG)Menu:busy")
+ 	field(DISV, "1")
+ 	field(STR1, "working...")
+@@ -273,6 +308,7 @@ record(sseq, "$(P)$(CONFIG)Menu:loadConfig4") {
+ 	field(LNK5, "$(P)$(CONFIG)Menu:cpDesc4.PROC PP")
+ }
+ record(stringout, "$(P)$(CONFIG)Menu:cpDesc4") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ 	field(SDIS, "$(P)$(CONFIG)Menu:status")
+ 	field(DISV, "1")
+ 	field(OMSL, "closed_loop")
+@@ -280,6 +316,7 @@ record(stringout, "$(P)$(CONFIG)Menu:cpDesc4") {
+ 	field(OUT, "$(P)$(CONFIG)Menu:desc4 PP")
+ }
+ record(sseq, "$(P)$(CONFIG)Menu:saveConfig4") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ 	field(SDIS, "$(P)$(CONFIG)Menu:disable PP")
+ 	field(DISV, "1")
+ 	field(DOL1, "$(P)$(CONFIG)Menu:name4")
+@@ -293,10 +330,13 @@ record(sseq, "$(P)$(CONFIG)Menu:saveConfig4") {
+ }
+ 
+ record(stringout, "$(P)$(CONFIG)Menu:name5") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ }
+ record(stringout, "$(P)$(CONFIG)Menu:desc5") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ }
+ record(sseq, "$(P)$(CONFIG)Menu:loadConfig5") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ 	field(SDIS, "$(P)$(CONFIG)Menu:busy")
+ 	field(DISV, "1")
+ 	field(STR1, "working...")
+@@ -310,6 +350,7 @@ record(sseq, "$(P)$(CONFIG)Menu:loadConfig5") {
+ 	field(LNK5, "$(P)$(CONFIG)Menu:cpDesc5.PROC PP")
+ }
+ record(stringout, "$(P)$(CONFIG)Menu:cpDesc5") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ 	field(SDIS, "$(P)$(CONFIG)Menu:status")
+ 	field(DISV, "1")
+ 	field(OMSL, "closed_loop")
+@@ -317,6 +358,7 @@ record(stringout, "$(P)$(CONFIG)Menu:cpDesc5") {
+ 	field(OUT, "$(P)$(CONFIG)Menu:desc5 PP")
+ }
+ record(sseq, "$(P)$(CONFIG)Menu:saveConfig5") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ 	field(SDIS, "$(P)$(CONFIG)Menu:disable PP")
+ 	field(DISV, "1")
+ 	field(DOL1, "$(P)$(CONFIG)Menu:name5")
+@@ -330,10 +372,13 @@ record(sseq, "$(P)$(CONFIG)Menu:saveConfig5") {
+ }
+ 
+ record(stringout, "$(P)$(CONFIG)Menu:name6") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ }
+ record(stringout, "$(P)$(CONFIG)Menu:desc6") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ }
+ record(sseq, "$(P)$(CONFIG)Menu:loadConfig6") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ 	field(SDIS, "$(P)$(CONFIG)Menu:busy")
+ 	field(DISV, "1")
+ 	field(STR1, "working...")
+@@ -347,6 +392,7 @@ record(sseq, "$(P)$(CONFIG)Menu:loadConfig6") {
+ 	field(LNK5, "$(P)$(CONFIG)Menu:cpDesc6.PROC PP")
+ }
+ record(stringout, "$(P)$(CONFIG)Menu:cpDesc6") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ 	field(SDIS, "$(P)$(CONFIG)Menu:status")
+ 	field(DISV, "1")
+ 	field(OMSL, "closed_loop")
+@@ -354,6 +400,7 @@ record(stringout, "$(P)$(CONFIG)Menu:cpDesc6") {
+ 	field(OUT, "$(P)$(CONFIG)Menu:desc6 PP")
+ }
+ record(sseq, "$(P)$(CONFIG)Menu:saveConfig6") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ 	field(SDIS, "$(P)$(CONFIG)Menu:disable PP")
+ 	field(DISV, "1")
+ 	field(DOL1, "$(P)$(CONFIG)Menu:name6")
+@@ -367,10 +414,13 @@ record(sseq, "$(P)$(CONFIG)Menu:saveConfig6") {
+ }
+ 
+ record(stringout, "$(P)$(CONFIG)Menu:name7") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ }
+ record(stringout, "$(P)$(CONFIG)Menu:desc7") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ }
+ record(sseq, "$(P)$(CONFIG)Menu:loadConfig7") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ 	field(SDIS, "$(P)$(CONFIG)Menu:busy")
+ 	field(DISV, "1")
+ 	field(STR1, "working...")
+@@ -384,6 +434,7 @@ record(sseq, "$(P)$(CONFIG)Menu:loadConfig7") {
+ 	field(LNK5, "$(P)$(CONFIG)Menu:cpDesc7.PROC PP")
+ }
+ record(stringout, "$(P)$(CONFIG)Menu:cpDesc7") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ 	field(SDIS, "$(P)$(CONFIG)Menu:status")
+ 	field(DISV, "1")
+ 	field(OMSL, "closed_loop")
+@@ -391,6 +442,7 @@ record(stringout, "$(P)$(CONFIG)Menu:cpDesc7") {
+ 	field(OUT, "$(P)$(CONFIG)Menu:desc7 PP")
+ }
+ record(sseq, "$(P)$(CONFIG)Menu:saveConfig7") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ 	field(SDIS, "$(P)$(CONFIG)Menu:disable PP")
+ 	field(DISV, "1")
+ 	field(DOL1, "$(P)$(CONFIG)Menu:name7")
+@@ -404,10 +456,13 @@ record(sseq, "$(P)$(CONFIG)Menu:saveConfig7") {
+ }
+ 
+ record(stringout, "$(P)$(CONFIG)Menu:name8") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ }
+ record(stringout, "$(P)$(CONFIG)Menu:desc8") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ }
+ record(sseq, "$(P)$(CONFIG)Menu:loadConfig8") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ 	field(SDIS, "$(P)$(CONFIG)Menu:busy")
+ 	field(DISV, "1")
+ 	field(STR1, "working...")
+@@ -421,6 +476,7 @@ record(sseq, "$(P)$(CONFIG)Menu:loadConfig8") {
+ 	field(LNK5, "$(P)$(CONFIG)Menu:cpDesc8.PROC PP")
+ }
+ record(stringout, "$(P)$(CONFIG)Menu:cpDesc8") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ 	field(SDIS, "$(P)$(CONFIG)Menu:status")
+ 	field(DISV, "1")
+ 	field(OMSL, "closed_loop")
+@@ -428,6 +484,7 @@ record(stringout, "$(P)$(CONFIG)Menu:cpDesc8") {
+ 	field(OUT, "$(P)$(CONFIG)Menu:desc8 PP")
+ }
+ record(sseq, "$(P)$(CONFIG)Menu:saveConfig8") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ 	field(SDIS, "$(P)$(CONFIG)Menu:disable PP")
+ 	field(DISV, "1")
+ 	field(DOL1, "$(P)$(CONFIG)Menu:name8")
+@@ -441,10 +498,13 @@ record(sseq, "$(P)$(CONFIG)Menu:saveConfig8") {
+ }
+ 
+ record(stringout, "$(P)$(CONFIG)Menu:name9") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ }
+ record(stringout, "$(P)$(CONFIG)Menu:desc9") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ }
+ record(sseq, "$(P)$(CONFIG)Menu:loadConfig9") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ 	field(SDIS, "$(P)$(CONFIG)Menu:busy")
+ 	field(DISV, "1")
+ 	field(STR1, "working...")
+@@ -458,6 +518,7 @@ record(sseq, "$(P)$(CONFIG)Menu:loadConfig9") {
+ 	field(LNK5, "$(P)$(CONFIG)Menu:cpDesc9.PROC PP")
+ }
+ record(stringout, "$(P)$(CONFIG)Menu:cpDesc9") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ 	field(SDIS, "$(P)$(CONFIG)Menu:status")
+ 	field(DISV, "1")
+ 	field(OMSL, "closed_loop")
+@@ -465,6 +526,7 @@ record(stringout, "$(P)$(CONFIG)Menu:cpDesc9") {
+ 	field(OUT, "$(P)$(CONFIG)Menu:desc9 PP")
+ }
+ record(sseq, "$(P)$(CONFIG)Menu:saveConfig9") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ 	field(SDIS, "$(P)$(CONFIG)Menu:disable PP")
+ 	field(DISV, "1")
+ 	field(DOL1, "$(P)$(CONFIG)Menu:name9")
+@@ -478,10 +540,13 @@ record(sseq, "$(P)$(CONFIG)Menu:saveConfig9") {
+ }
+ 
+ record(stringout, "$(P)$(CONFIG)Menu:name10") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ }
+ record(stringout, "$(P)$(CONFIG)Menu:desc10") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ }
+ record(sseq, "$(P)$(CONFIG)Menu:loadConfig10") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ 	field(SDIS, "$(P)$(CONFIG)Menu:busy")
+ 	field(DISV, "1")
+ 	field(STR1, "working...")
+@@ -495,6 +560,7 @@ record(sseq, "$(P)$(CONFIG)Menu:loadConfig10") {
+ 	field(LNK5, "$(P)$(CONFIG)Menu:cpDesc10.PROC PP")
+ }
+ record(stringout, "$(P)$(CONFIG)Menu:cpDesc10") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ 	field(SDIS, "$(P)$(CONFIG)Menu:status")
+ 	field(DISV, "1")
+ 	field(OMSL, "closed_loop")
+@@ -502,6 +568,7 @@ record(stringout, "$(P)$(CONFIG)Menu:cpDesc10") {
+ 	field(OUT, "$(P)$(CONFIG)Menu:desc10 PP")
+ }
+ record(sseq, "$(P)$(CONFIG)Menu:saveConfig10") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ 	field(SDIS, "$(P)$(CONFIG)Menu:disable PP")
+ 	field(DISV, "1")
+ 	field(DOL1, "$(P)$(CONFIG)Menu:name10")
+@@ -515,6 +582,7 @@ record(sseq, "$(P)$(CONFIG)Menu:saveConfig10") {
+ }
+ 
+ record(sseq, "$(P)$(CONFIG)Menu:cvtToMbbo") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ 	field(DOL1, "$(P)$(CONFIG)Menu:name1 CP")
+ 	field(DOL2, "$(P)$(CONFIG)Menu:name2 CP")
+ 	field(DOL3, "$(P)$(CONFIG)Menu:name3 CP")
+@@ -538,6 +606,7 @@ record(sseq, "$(P)$(CONFIG)Menu:cvtToMbbo") {
+ }
+ 
+ record(mbbo, "$(P)$(CONFIG)Menu") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ 	field(ZRVL, "1")
+ 	field(ONVL, "2")
+ 	field(TWVL, "3")
+@@ -552,6 +621,7 @@ record(mbbo, "$(P)$(CONFIG)Menu") {
+ }
+ 
+ record(sseq, "$(P)$(CONFIG)Menu:mbboLoad") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ 	field(SELM, "Specified")
+ 	field(SELL, "$(P)$(CONFIG)Menu.RVAL")
+ 	field(LNK1, "$(P)$(CONFIG)Menu:loadConfig1.PROC PP")
+@@ -568,11 +638,14 @@ record(sseq, "$(P)$(CONFIG)Menu:mbboLoad") {
+ 
+ # For CA clients to directly write a configuration name and load it
+ record(stringout, "$(P)$(CONFIG)Menu:name") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ 	field(FLNK, "$(P)$(CONFIG)Menu:loadConfig")
+ }
+ record(stringout, "$(P)$(CONFIG)Menu:desc") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ }
+ record(sseq, "$(P)$(CONFIG)Menu:loadConfig") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ 	field(SDIS, "$(P)$(CONFIG)Menu:busy")
+ 	field(DISV, "1")
+ 	field(STR1, "working...")
+@@ -586,6 +659,7 @@ record(sseq, "$(P)$(CONFIG)Menu:loadConfig") {
+ 	field(LNK5, "$(P)$(CONFIG)Menu:cpDesc.PROC PP")
+ }
+ record(stringout, "$(P)$(CONFIG)Menu:cpDesc") {
++	field(DESC, "Warning: deprecated, planned for removal")
+ 	field(SDIS, "$(P)$(CONFIG)Menu:status")
+ 	field(DISV, "1")
+ 	field(OMSL, "closed_loop")
+-- 
+2.34.1

@@ -1,0 +1,78 @@
+Rename save_restore status PVs to follow the ESS naming convention
+(e.g. SR_status -> AS-WorstStatus, SR_<n>_ -> AS-Pass<n>-).
+
+Upstream-Status: Inappropriate [ESS specific]
+
+diff --git a/asApp/src/save_restore.c b/asApp/src/save_restore.c
+index 1e0141c..4344ea3 100644
+--- a/asApp/src/save_restore.c
++++ b/asApp/src/save_restore.c
+@@ -813,13 +813,13 @@ STATIC int save_restore(void)
+     /* Build names for save_restore general status PV's with status_prefix */
+     if (save_restoreUseStatusPVs && *status_prefix && (*SR_status_PV == '\0')) {
+         strNcpy(SR_status_PV, status_prefix, PV_NAME_LEN);
+-        strncat(SR_status_PV, "SR_status", PV_NAME_LEN - 1 - strlen(SR_status_PV));
++        strncat(SR_status_PV, "AS-WorstStatus", PV_NAME_LEN - 1 - strlen(SR_status_PV));
+         strNcpy(SR_heartbeat_PV, status_prefix, PV_NAME_LEN);
+-        strncat(SR_heartbeat_PV, "SR_heartbeat", PV_NAME_LEN - 1 - strlen(SR_heartbeat_PV));
++        strncat(SR_heartbeat_PV, "#AS-Heartbeat", PV_NAME_LEN - 1 - strlen(SR_heartbeat_PV));
+         strNcpy(SR_statusStr_PV, status_prefix, PV_NAME_LEN);
+-        strncat(SR_statusStr_PV, "SR_statusStr", PV_NAME_LEN - 1 - strlen(SR_statusStr_PV));
++        strncat(SR_statusStr_PV, "AS-WorstStatus-Msg", PV_NAME_LEN - 1 - strlen(SR_statusStr_PV));
+         strNcpy(SR_recentlyStr_PV, status_prefix, PV_NAME_LEN);
+-        strncat(SR_recentlyStr_PV, "SR_recentlyStr", PV_NAME_LEN - 1 - strlen(SR_recentlyStr_PV));
++        strncat(SR_recentlyStr_PV, "AS-LastOperation", PV_NAME_LEN - 1 - strlen(SR_recentlyStr_PV));
+         TATTLE(ca_search(SR_status_PV, &SR_status_chid), "save_restore: ca_search(%s) returned %s", SR_status_PV);
+         TATTLE(ca_search(SR_heartbeat_PV, &SR_heartbeat_chid), "save_restore: ca_search(%s) returned %s",
+                SR_heartbeat_PV);
+@@ -829,11 +829,11 @@ STATIC int save_restore(void)
+                SR_recentlyStr_PV);
+ 
+         strNcpy(SR_rebootStatus_PV, status_prefix, PV_NAME_LEN);
+-        strncat(SR_rebootStatus_PV, "SR_rebootStatus", PV_NAME_LEN - 1 - strlen(SR_rebootStatus_PV));
++        strncat(SR_rebootStatus_PV, "AS-RebootStatus", PV_NAME_LEN - 1 - strlen(SR_rebootStatus_PV));
+         strNcpy(SR_rebootStatusStr_PV, status_prefix, PV_NAME_LEN);
+-        strncat(SR_rebootStatusStr_PV, "SR_rebootStatusStr", PV_NAME_LEN - 1 - strlen(SR_rebootStatusStr_PV));
++        strncat(SR_rebootStatusStr_PV, "AS-RebootStatus-Msg", PV_NAME_LEN - 1 - strlen(SR_rebootStatusStr_PV));
+         strNcpy(SR_rebootTime_PV, status_prefix, PV_NAME_LEN);
+-        strncat(SR_rebootTime_PV, "SR_rebootTime", PV_NAME_LEN - 1 - strlen(SR_rebootTime_PV));
++        strncat(SR_rebootTime_PV, "AS-RebootTime", PV_NAME_LEN - 1 - strlen(SR_rebootTime_PV));
+         TATTLE(ca_search(SR_rebootStatus_PV, &SR_rebootStatus_chid), "save_restore: ca_search(%s) returned %s",
+                SR_rebootStatus_PV);
+         TATTLE(ca_search(SR_rebootStatusStr_PV, &SR_rebootStatusStr_chid), "save_restore: ca_search(%s) returned %s",
+@@ -843,11 +843,11 @@ STATIC int save_restore(void)
+ 
+         /* disable support */
+         strNcpy(SR_disable_PV, status_prefix, PV_NAME_LEN);
+-        strncat(SR_disable_PV, "SR_disable", PV_NAME_LEN - 1 - strlen(SR_disable_PV));
++        strncat(SR_disable_PV, "AS-Disable", PV_NAME_LEN - 1 - strlen(SR_disable_PV));
+         TATTLE(ca_search(SR_disable_PV, &SR_disable_chid), "save_restore: ca_search(%s) returned %s", SR_disable_PV);
+ 
+         strNcpy(SR_disableMaxSecs_PV, status_prefix, PV_NAME_LEN);
+-        strncat(SR_disableMaxSecs_PV, "SR_disableMaxSecs", PV_NAME_LEN - 1 - strlen(SR_disableMaxSecs_PV));
++        strncat(SR_disableMaxSecs_PV, "AS-DisableMaxSeconds", PV_NAME_LEN - 1 - strlen(SR_disableMaxSecs_PV));
+         TATTLE(ca_search(SR_disableMaxSecs_PV, &SR_disableMaxSecs_chid), "save_restore: ca_search(%s) returned %s",
+                SR_disableMaxSecs_PV);
+ 
+@@ -1078,7 +1078,7 @@ STATIC int save_restore(void)
+                 if (*status_prefix && (plist->status_PV[0] == '\0') && (plist->statusPvIndex < NUM_STATUS_PV_SETS)) {
+                     /*** Build PV names ***/
+                     /* make common portion of PVname strings */
+-                    n = (PV_NAME_LEN - 1) - epicsSnprintf(plist->status_PV, PV_NAME_LEN - 1, "%sSR_%1d_", status_prefix,
++                    n = (PV_NAME_LEN - 1) - epicsSnprintf(plist->status_PV, PV_NAME_LEN - 1, "%sAS-Pass%1d-", status_prefix,
+                                                           plist->statusPvIndex);
+                     strNcpy(plist->name_PV, plist->status_PV, PV_NAME_LEN);
+                     strNcpy(plist->save_state_PV, plist->status_PV, PV_NAME_LEN);
+@@ -1086,9 +1086,9 @@ STATIC int save_restore(void)
+                     strNcpy(plist->time_PV, plist->status_PV, PV_NAME_LEN);
+                     /* make all PVname strings */
+                     strncat(plist->status_PV, "Status", n);
+-                    strncat(plist->name_PV, "Name", n);
+-                    strncat(plist->save_state_PV, "State", n);
+-                    strncat(plist->statusStr_PV, "StatusStr", n);
++                    strncat(plist->name_PV, "Filename", n);
++                    strncat(plist->save_state_PV, "MethodBits", n);
++                    strncat(plist->statusStr_PV, "Status-Msg", n);
+                     strncat(plist->time_PV, "Time", n);
+                     /* connect with PV's */
+                     TATTLE(ca_search(plist->status_PV, &plist->status_chid), "save_restore: ca_search(%s) returned %s",

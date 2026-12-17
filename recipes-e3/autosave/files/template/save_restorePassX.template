@@ -1,0 +1,58 @@
+record(stringout, "$(P)$(PRE)Pass$(PASS)-Filename") {
+    field(DESC, "Name of pass $(PASS) request file")
+    field(VAL,  "Not In Use")
+    field(DTYP, "Soft Channel")
+}
+
+record(longin, "$(P)$(PRE)Pass$(PASS)-MethodBits") {
+    field(DESC, "Save method bits for pass $(PASS)")
+    field(DTYP, "Soft Channel")
+}
+
+record(mbbi, "$(P)$(PRE)Pass$(PASS)-Method") {
+    field(DESC, "Save method for pass $(PASS)")
+    field(INP,  "$(P)$(PRE)Pass$(PASS)-MethodBits CP")
+    field(DTYP, "Raw Soft Channel")
+    field(ZRVL, "0")
+    field(ONVL, "1")
+    field(TWVL, "2")
+    field(THVL, "4")
+    field(FRVL, "12")
+    field(FVVL, "16")
+    field(ZRST, "None")
+    field(ONST, "Periodic")
+    field(TWST, "Triggered")
+    field(THST, "Timer")
+    field(FRST, "Monitored")
+    field(FVST, "Manual")
+}
+
+record(mbbo, "$(P)$(PRE)Pass$(PASS)-Status") {
+    field(DESC, "Status of pass $(PASS) save restore")
+    field(DTYP, "Soft Channel")
+    field(NOBT, "3")
+    field(ONVL, "1")
+    field(TWVL, "2")
+    field(THVL, "3")
+    field(FRVL, "4")
+    field(ZRST, "No Status")
+    field(ONST, "Failure")
+    field(TWST, "Warning")
+    field(THST, "Seq Fail")
+    field(FRST, "Ok")
+    field(ONSV, "MAJOR")
+    field(TWSV, "MINOR")
+    field(THSV, "MAJOR")
+}
+
+record(stringout, "$(P)$(PRE)Pass$(PASS)-Status-Msg") {
+    field(DESC, "Status message for pass $(PASS)")
+    field(DTYP, "Soft Channel")
+    field(VAL,  "Status unknown")
+}
+
+record(stringout, "$(P)$(PRE)Pass$(PASS)-Time") {
+    field(DESC, "Timestamp for pass $(PASS)")
+    field(DTYP, "Soft Channel")
+    field(VAL,  "Not yet saved")
+}
