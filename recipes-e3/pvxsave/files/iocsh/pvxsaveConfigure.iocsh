@@ -1,0 +1,13 @@
+#- pvxsave configuration
+#- ----------------------------------------------------------------------------
+#- Depends on following macros being defined:
+#-  * AS_TOP
+#-  * IOCDIR
+#-  * IOCNAME (implicitly used by pvxsave module)
+#- ----------------------------------------------------------------------------
+
+#- Set up pvxsave file path
+epicsEnvSet("PVXSAVE_PATH", "$(AS_TOP)/$(IOCDIR)/pvxsave")
+
+#- Create save directory if doesn't exist
+system("install -d $(PVXSAVE_PATH)/")
