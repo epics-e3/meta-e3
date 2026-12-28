@@ -65,6 +65,17 @@ For an interactive shell drop `-c ...`. Builds go to `build/` under
 `KAS_WORK_DIR`; task logs are in
 `build/tmp/work/*/<recipe>/*/temp/log.do_*`.
 
+Modules with SNL code
+---------------------
+
+SNL sources (`.st`, `.stt`) are translated to C by `snc`, which has to run on
+the build machine. A recipe that inherits `e3` and has SNL sources needs both
+the runtime library and the native compiler:
+
+    DEPENDS += "sequencer sequencer-native"
+
+`e3.bbclass` points the rules of the sequencer module to the native `snc`.
+
 Bumping the layer pins
 ----------------------
 
