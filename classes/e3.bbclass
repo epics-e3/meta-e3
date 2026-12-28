@@ -3,6 +3,11 @@ DEPENDS += "require3"
 
 # This is a conviniance, as every module will install these files.
 FILES:${PN} += "/epics-modules/${E3_MODULE_NAME}"
+# Needed for modules that have custom RULES to share with other modules, like
+# RULES_SNCSEQ from sequencer. driver.makefile includes the cfg/CONFIG* and
+# cfg/RULES* files of the modules it finds in the sysroot, but /epics-modules is
+# not staged there by default. The dbd and db files are shared the same way.
+SYSROOT_DIRS += "/epics-modules/${E3_MODULE_NAME}"
 # require loads module libraries by their unversioned name.
 FILES:${PN} += "${libdir}/*.so"
 FILES:${PN}-dev:remove = "${libdir}/lib*.so"
@@ -24,6 +29,11 @@ E3_REQUIRE_LOCATION = "${EPICS_MODULES}/require3"
 export E3_REQUIRE_LOCATION
 E3_REQUIRE_TOOLS = "${E3_REQUIRE_LOCATION}/share"
 export E3_REQUIRE_TOOLS
+
+# SNL compiler used by the rules of the sequencer module (RULES_SNCSEQ). Modules
+# with SNL code need DEPENDS += "sequencer sequencer-native".
+SNC = "${STAGING_BINDIR_NATIVE}/snc"
+export SNC
 
 EPICS_TARGET_ARCH = "${@_epics_arch(d.getVar('TARGET_ARCH'))}"
 
